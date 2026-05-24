@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- The above 4 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+
+    <!-- Title  -->
+    <title>樂點商城</title>
+
+    <!-- Favicon  -->
+    <link rel="icon" th:href="@{/static/img/core-img/favicon.ico}">
+
+    <!-- Core Style CSS -->
+    <link rel="stylesheet" th:href="@{/static/css/core-style.css}">
+    <link rel="stylesheet" th:href="@{/static/static/mystyle.css}">
+
+</head>
+
+<body>
+
+<!-- Search Wrapper Area Start -->
+<div class="search-wrapper section-padding-100"></div>
+<!-- Search Wrapper Area End -->
+
+<!-- ##### Main Content Wrapper Start ##### -->
+<div class="main-content-wrapper d-flex clearfix">
+
+    <!-- Mobile Nav (max width 767px)-->
+    <div class="mobile-nav"></div>
+
+    <!-- Header Area Start -->
+    <header class="header-area clearfix" th:insert="common/logo :: logo"></header>
+    <!-- Header Area End -->
+
+    <div class="cart-table-area section-padding-100" style="padding-bottom: 20px">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12 col-lg-8">
+                    <div class="checkout_details_area mt-50 clearfix">
+
+                        <div class="cart-title">
+                            <h2>立即註冊</h2>
+                        </div>
+
+                        <form action="/enroll" method="post" th:object="${enroll}">
+                            <div>
+                                <div class="row">
+                                    <div class="col-3 mb-3">
+                                        <select class="w-100" id="phone_prefix" th:value="*{phonePrefix}" th:name="phonePrefix">
+                                            <option value="+886">+886</option>
+                                            <option value="+86">+86</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-9 mb-3">
+                                        <input type="text" class="form-control" id="phone_number"
+                                               th:value="*{phoneNumber}" th:name="phoneNumber"
+                                               placeholder="請輸入手機號" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <a class="btn amado-btn col-4"
+                                           style="background-color: #566B81; min-width: 100%;"
+                                           onclick="sendMessageCode()">取得手機簡訊驗證碼</a>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <input type="text" class="form-control" id="message_code" th:value="*{code}"
+                                               th:name="code"
+                                               placeholder="驗證碼" required>
+                                    </div>
+
+                                    <div class="col-12 mb-3">
+                                        <input type="password" class="form-control" id="password1"
+                                               th:value="*{password1}" th:name="password1"
+                                               placeholder="請輸入密碼" required>
+                                    </div>
+                                    <div class="col-12 mb-3">
+                                        <input type="password" class="form-control" id="password2"
+                                               th:value="*{password2}" th:name="password2"
+                                               placeholder="請再次輸入密碼" required>
+                                    </div>
+                                    <div class="col-12 mb-3">
+                                        <input type="hidden" class="form-control" id="message"
+                                               th:value="*{message}">
+                                    </div>
+                                    <div class="col-12 mb-3">
+                                        <input type="submit" class="btn amado-btn"
+                                               style="background-color: #0DB794;min-width: 100%;" value="驗證"/>
+                                    </div>
+                                    <div class="col-12 mb-3">
+                                        <a type="submit" class="btn amado-btn" href="login"
+                                           style="background-color: #D9D9D9;min-width: 100%;">取消註冊</a>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ##### Main Content Wrapper End ##### -->
+
+<!-- ##### Newsletter Area Start ##### -->
+<!--
+<section class="newsletter-area section-padding-100-0" th:insert="common/newsletter :: newsletter"></section>
+-->
+<!-- ##### Newsletter Area End ##### -->
+
+<!-- ##### Footer Area Start ##### -->
+<footer class="footer_area clearfix" th:insert="common/footer :: footer"></footer>
+<!-- ##### Footer Area End ##### -->
+
+<!-- ##### jQuery (Necessary for All JavaScript Plugins) ##### -->
+<script th:src="@{/static//js/jquery/jquery-2.2.4.min.js}"></script>
+<!-- Popper js -->
+<script th:src="@{/static//js/popper.min.js}"></script>
+<!-- Bootstrap js -->
+<script th:src="@{/static//js/bootstrap.min.js}"></script>
+<!-- Plugins js -->
+<script th:src="@{/static//js/plugins.js}"></script>
+<!-- Active js -->
+<script th:src="@{/static//js/active.js}"></script>
+<style>
+    .copyrights {
+        text-indent: -9999px;
+        height: 0;
+        line-height: 0;
+        font-size: 0;
+        overflow: hidden;
+    }
+</style>
+<script>
+    function _init() {
+        var message = $("#message").val();
+        if (message != null && message !== "") {
+            alert(message);
+        }
+    }
+
+    _init();
+
+    function sendMessageCode() {
+        const phoneNumber = $("#phone_number").val();
+        const phonePrefix = $("#phone_prefix").val();
+
+        if (phoneNumber == null || phoneNumber === "") {
+            alert("請輸入手機號");
+            return;
+        }
+
+        if (phonePrefix === "+886") {
+            if (phoneNumber.length !== 10) {
+                alert("手機號碼格式或者長度不對，請修正。");
+                return;
+            }
+        } else if (phonePrefix === "+86") {
+            if (phoneNumber.length !== 11) {
+                alert("手機號碼格式或者長度不對，請修正。");
+                return;
+            }
+        }
+
+        $.ajax({
+            url: '/sendMessageCodeCheck/' + phonePrefix + "/" + phoneNumber,
+            type: 'GET',
+            dataType: 'json',
+            success: function (res) {
+                // 成功处理逻辑
+                if (res.status === 404) {
+                    alert("用戶已存在，無須重複註冊");
+                } else if (res.status === 200) {
+                    sendMessageCodeCore(phoneNumber, phonePrefix)
+                } else {
+                    alert("驗證碼發送失敗，請稍後重試");
+                }
+            },
+            error: function (res) {
+                // 错误时处理逻辑
+                if (res.status === 404) {
+                    alert("用戶已存在，無須重複註冊");
+                } else if (res.status === 200) {
+                    sendMessageCodeCore(phoneNumber, phonePrefix);
+                } else {
+                    alert("驗證碼發送失敗，請稍後重試");
+                }
+            }
+        });
+    }
+
+    function sendMessageCodeCore(phoneNumber, phonePrefix) {
+        $.ajax({
+            url: '/sendMessageCode/' + phonePrefix + "/" + phoneNumber,
+            type: 'GET',
+            dataType: 'json',
+            success: function (res) {
+                // 成功处理逻辑
+                alert("驗證碼發送成功");
+            },
+            error: function (res) {
+                // 错误时处理逻辑
+                alert("驗證碼發送失敗，請稍後重試");
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

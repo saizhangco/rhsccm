@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+</head>
+<body>
+<div th:fragment="header">
+    <!-- Close Icon -->
+    <div class="nav-close">
+        <i class="fa fa-close" aria-hidden="true"></i>
+    </div>
+    <!-- Logo -->
+    <div class="logo">
+        <a href="index"><img th:src="@{/static/img/core-img/logo1.jpeg}" alt=""></a><br>
+        <p class="mt-15">[[${_user.name}]](積分點數 [[${_pointMoney}]])</p>
+    </div>
+    <!-- Amado Nav -->
+    <nav class="amado-nav">
+        <ul>
+            <li th:if="${_index}" class="active" onclick="close()"><a th:href="index">商品頁</a></li>
+            <li th:unless="${_index}"><a th:href="index" onclick="close()">商品頁</a></li>
+            <li th:if="${_online}" class="active"><a href="onlineHistory" class="fav-nav"><img
+                    th:src="@{/static/img/core-img/favorites.png}" alt=""> 線上支付購買紀錄</a></li>
+            <li th:unless="${_online}"><a href="onlineHistory" class="fav-nav"><img
+                    th:src="@{/static/img/core-img/favorites.png}" alt=""> 線上支付購買紀錄</a></li>
+            <li th:if="${_cart}" class="active"><a href="cart" class="fav-nav"><img
+                    th:src="@{/static/img/core-img/favorites.png}" alt=""> 預購寄存</a></li>
+            <li th:unless="${_cart}"><a href="cart" class="fav-nav"><img th:src="@{/static/img/core-img/favorites.png}"
+                                                                         alt=""> 預購寄存</a></li>
+            <li th:if="${_history}" class="active"><a href="buyHistory" class="cart-nav"><img
+                    th:src="@{/static/img/core-img/cart.png}" alt=""> 抵購紀錄</a></li>
+            <li th:unless="${_history}"><a href="buyHistory" class="cart-nav"><img
+                    th:src="@{/static/img/core-img/cart.png}" alt=""> 抵購紀錄</a></li>
+        </ul>
+    </nav>
+    <!-- Button Group -->
+    <!--
+    <div class="amado-btn-group mt-30 mb-100">
+        <a href="#" class="btn amado-btn mb-15">積分點數 [[${_pointMoney}]]</a>
+        <a href="#" class="btn amado-btn mb-15">[[${_user.name}]]</a>
+        <a href="logout" class="btn amado-btn mb-15">登出</a>
+    </div>
+    -->
+    <!-- Cart Menu -->
+    <div class="cart-fav-search mb-100">
+        <a href="#" class="search-nav" onclick="close()"><img th:src="@{/static/img/core-img/search.png}"
+                                                              alt="">搜尋</a>
+        <a href="logout" class=""><img th:src="@{/static/img/core-img/logout.png}" alt="">登出</a>
+    </div>
+    <!-- Social Button -->
+    <!--
+    <div class="social-info d-flex justify-content-between">
+        <a href="#"><i class="fa fa-pinterest" aria-hidden="true"></i></a>
+        <a href="#"><i class="fa fa-instagram" aria-hidden="true"></i></a>
+        <a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a>
+        <a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a>
+    </div>
+    -->
+</div>
+<script>
+    function close() {
+        $('.header-area').removeClass('bp-xs-on');
+    }
+</script>
+</body>
+</html>

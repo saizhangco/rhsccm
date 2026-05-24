@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- The above 4 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+
+    <!-- Title  -->
+    <title>樂點商城</title>
+
+    <!-- Favicon  -->
+    <link rel="icon" th:href="@{/static/img/core-img/favicon.ico}">
+
+    <!-- Core Style CSS -->
+    <link rel="stylesheet" th:href="@{/static/css/core-style.css}">
+    <link rel="stylesheet" th:href="@{/static/mystyle.css}">
+
+</head>
+
+<body>
+
+<!-- Search Wrapper Area Start -->
+<div class="search-wrapper section-padding-100"></div>
+<!-- Search Wrapper Area End -->
+
+<!-- ##### Main Content Wrapper Start ##### -->
+<div class="main-content-wrapper d-flex clearfix">
+
+    <!-- Mobile Nav (max width 767px)-->
+    <div class="mobile-nav"></div>
+
+    <!-- Header Area Start -->
+    <header class="header-area clearfix" th:insert="common/logo :: logo"></header>
+    <!-- Header Area End -->
+
+    <div class="cart-table-area section-padding-100">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12 col-lg-8">
+                    <div class="checkout_details_area mt-50 clearfix">
+
+                        <div class="cart-title">
+                            <h2>客户登錄</h2>
+                        </div>
+
+                        <form th:action="@{/login}" method="post" th:object="${user}">
+                            <div>
+                                <div class="row">
+                                    <div class="col-3 mb-3">
+                                        <select class="w-100" id="phone_prefix" th:value="*{phonePrefix}"
+                                                th:name="phonePrefix">
+                                            <option value="+886">+886</option>
+                                            <option value="+86">+86</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-9 mb-3">
+                                        <input type="text" class="form-control" id="first_name"
+                                               th:field="*{phoneNumber}"
+                                               placeholder="請輸入手機號碼" required>
+                                    </div>
+                                    <div class="col-12 mb-3">
+                                        <input type="password" class="form-control" id="last_name"
+                                               th:value="*{password}" th:name="password"
+                                               placeholder="請輸入密碼" required>
+                                    </div>
+                                    <div class="col-12 mb-3">
+                                        <input type="hidden" class="form-control" id="login_error"
+                                               th:value="*{loginError}">
+                                        <input type="hidden" class="form-control" id="login_message"
+                                               th:value="*{loginMessage}">
+                                    </div>
+                                    <!--
+                                    <div class="col-12">
+                                        <div class="custom-control custom-checkbox d-block mb-2">
+                                            <input type="checkbox" class="custom-control-input" id="customCheck1">
+                                            <label class="custom-control-label" for="customCheck1">記住客戶名</label>
+                                        </div>
+                                    </div>
+                                    -->
+                                </div>
+                                <div class="cart-btn row">
+                                    <div class="col-4" style="text-align: center;padding-left: 0;padding-right: 0">
+                                        <input type="submit" class="btn amado-btn"
+                                               style="min-width: 100%;background-color: #0DB794;padding: 0 0"
+                                               value="登錄"/></div>
+                                    <div class="col-4" style="text-align: center;padding-left: 0;padding-right: 0"><a
+                                            href="password" class="btn amado-btn"
+                                            style="min-width: 100%;background-color: #566B81;padding:0 0">忘記密碼</a>
+                                    </div>
+                                    <div class="col-4" style="text-align: center;padding-left: 0;padding-right: 0"><a
+                                            href="enroll" class="btn amado-btn"
+                                            style="min-width: 100%;background-color: #D9D9D9;padding:0 0">立即註冊</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ##### Main Content Wrapper End ##### -->
+
+<!-- ##### Newsletter Area Start ##### -->
+<!--
+<section class="newsletter-area section-padding-100-0" th:insert="common/newsletter :: newsletter"></section>
+-->
+<!-- ##### Newsletter Area End ##### -->
+
+<!-- ##### Footer Area Start ##### -->
+<footer class="footer_area clearfix" th:insert="common/footer :: footer"></footer>
+<!-- ##### Footer Area End ##### -->
+
+<!-- ##### jQuery (Necessary for All JavaScript Plugins) ##### -->
+<script th:src="@{/static//js/jquery/jquery-2.2.4.min.js}"></script>
+<!-- Popper js -->
+<script th:src="@{/static//js/popper.min.js}"></script>
+<!-- Bootstrap js -->
+<script th:src="@{/static//js/bootstrap.min.js}"></script>
+<!-- Plugins js -->
+<script th:src="@{/static//js/plugins.js}"></script>
+<!-- Active js -->
+<script th:src="@{/static//js/active.js}"></script>
+<script>
+    function _init() {
+        const status = $("#login_error").val();
+        if (status === "true") {
+            alert("登錄失敗，用戶名不存在，或者密碼錯誤！");
+        }
+
+        const loginMessage = $("#login_message").val();
+        if (loginMessage != null && loginMessage !== "") {
+            alert(loginMessage);
+        }
+    }
+
+    _init();
+</script>
+<style>
+    .copyrights {
+        text-indent: -9999px;
+        height: 0;
+        line-height: 0;
+        font-size: 0;
+        overflow: hidden;
+    }
+
+
+</style>
+
+</body>
+</html>

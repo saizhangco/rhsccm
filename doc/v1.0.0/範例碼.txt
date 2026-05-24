@@ -1,0 +1,41 @@
+	using Newtonsoft.Json;
+	using Newtonsoft.Json.Linq;
+
+	
+	string Mkey="FF046A8F-2FF9-4040-B5FD-4E7000AA7C3B";
+	
+	var json = new JavaScriptSerializer();
+        var list = new List<object>();
+        var dict = new Dictionary<string, object>();
+
+        dict["MerchantID"] = "0123456789";
+        dict["Action"] = "TokenCheck";
+        dict["Token"] = "0343b26bcc37455a9ef072286e5fccd7";
+
+        List<string> Keys = dict.Keys.ToList(); // 索取 JSON Key 至清單
+        Keys.Sort(); // 排序
+
+        var json2 = new JavaScriptSerializer();
+        var list2 = new List<object>();
+        var dict2 = new Dictionary<string, object>();
+        foreach (string Key in Keys)
+        {
+        	dict2[Key] = dict[Key].ToString();
+        }
+        list.Add(dict);
+        string SignPacket = json2.Serialize(list).Replace("\\", "").Replace("\"[", "[").Replace("]\"", "]").Replace("\"{", "{").Replace("}\"", "}"); // 移除符號
+        SignPacket = SignPacket.Substring(1, SignPacket.Length - 2) + Mkey; // 移除頭尾 [ ] 並加上Mkey
+        string Sign = GetHex16SHA256(SignPacket);
+
+	dict["Sign"] = Sign;
+        // 得 fcf70e67d4dec984a9fa8c25492a66add324cf40dabafdb52fc846636c3665ff
+
+========================================================================================
+
+        private string GetHex16SHA256(string Text)
+        {
+            SHA256 sha256 = new SHA256CryptoServiceProvider();//建立一個SHA256
+            byte[] source = Encoding.UTF8.GetBytes(Text);//將字串轉為Byte[]
+            byte[] crypto = sha256.ComputeHash(source);//進行SHA256加密
+            return BitConverter.ToString(crypto).Replace("-", "").ToLower();//把加密後的字串從Byte[]轉為字串
+        }

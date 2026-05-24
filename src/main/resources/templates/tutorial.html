@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- The above 4 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+
+    <!-- Title  -->
+    <title>樂點商城</title>
+
+    <!-- Favicon  -->
+    <link rel="icon" th:href="@{/static/img/core-img/favicon.ico}">
+
+    <!-- Core Style CSS -->
+    <link rel="stylesheet" th:href="@{/static/css/core-style.css}">
+    <link rel="stylesheet" th:href="@{/static/mystyle.css}">
+
+</head>
+
+<body>
+
+<!-- Search Wrapper Area Start -->
+<div class="search-wrapper section-padding-100"></div>
+<!-- Search Wrapper Area End -->
+
+<!-- ##### Main Content Wrapper Start ##### -->
+<div class="main-content-wrapper d-flex clearfix">
+
+    <!-- Mobile Nav (max width 767px)-->
+    <div class="mobile-nav"></div>
+
+    <!-- Header Area Start -->
+    <header class="header-area clearfix" th:insert="common/logo :: logo"></header>
+    <!-- Header Area End -->
+
+    <div class="cart-table-area section-padding-100">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12 col-lg-8">
+                    <div class="checkout_details_area mt-50 clearfix">
+                        <div class="cart-title">
+                            <h2>請從這裡開始</h2>
+                        </div>
+                        <div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <p>提示：<br>
+                                        請您用手機掃描以下二維條碼，<br>
+                                        在 芯動力VM會員 畫面中、<br>
+                                        點選 ‘聊天’ 就會自動生效您的點數積分。
+                                    </p>
+                                    <img src="/static/img/tutorial/tutorial_barcode_new.jpeg">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ##### Main Content Wrapper End ##### -->
+
+<!-- ##### Newsletter Area Start ##### -->
+<!--
+<section class="newsletter-area section-padding-100-0" th:insert="common/newsletter :: newsletter"></section>
+-->
+<!-- ##### Newsletter Area End ##### -->
+
+<!-- ##### Footer Area Start ##### -->
+<footer class="footer_area clearfix" th:insert="common/footer :: footer"></footer>
+<!-- ##### Footer Area End ##### -->
+
+<!-- ##### jQuery (Necessary for All JavaScript Plugins) ##### -->
+<script th:src="@{/static//js/jquery/jquery-2.2.4.min.js}"></script>
+<!-- Popper js -->
+<script th:src="@{/static//js/popper.min.js}"></script>
+<!-- Bootstrap js -->
+<script th:src="@{/static//js/bootstrap.min.js}"></script>
+<!-- Plugins js -->
+<script th:src="@{/static//js/plugins.js}"></script>
+<!-- Active js -->
+<script th:src="@{/static//js/active.js}"></script>
+<style>
+    .copyrights {
+        text-indent: -9999px;
+        height: 0;
+        line-height: 0;
+        font-size: 0;
+        overflow: hidden;
+    }
+</style>
+<script src="/static/js/common.js"></script>
+<script>
+    function sendMessageCode() {
+        const phoneNumber = $("#phone_number").val();
+        const phonePrefix = $("#phone_prefix").val();
+
+        if (!checkPhoneNumberFormat(phonePrefix, phoneNumber)) {
+            return;
+        }
+
+        $.ajax({
+            url: '/passwordCodeCheck/' + phonePrefix + "/" + phoneNumber,
+            type: 'GET',
+            dataType: 'json',
+            success: function (res) {
+                // 成功处理逻辑
+                if (res.status === 404) {
+                    alert("提示：系統每日允許兩次修改密碼。請您明天再嘗試修改，或撥打客戶服務中心。");
+                } else if (res.status === 200) {
+                    alert("驗證碼發送成功");
+                } else {
+                    alert("驗證碼發送失敗，請稍後重試");
+                }
+            },
+            error: function (res) {
+                // 错误时处理逻辑
+                if (res.status === 404) {
+                    alert("提示：系統每日允許兩次修改密碼。請您明天再嘗試修改，或撥打客戶服務中心。");
+                } else if (res.status === 200) {
+                    alert("驗證碼發送成功");
+                } else {
+                    alert("驗證碼發送失敗，請稍後重試");
+                }
+            }
+        });
+    }
+
+    function sendMessageCodeCore(phoneNumber, phonePrefix) {
+        $.ajax({
+            url: '/sendMessageCode/' + phonePrefix + "/" + phoneNumber,
+            type: 'GET',
+            dataType: 'json',
+            success: function (res) {
+                // 成功处理逻辑
+                alert("驗證碼發送成功");
+            },
+            error: function (res) {
+                // 错误时处理逻辑
+                alert("驗證碼發送失敗，請稍後重試");
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

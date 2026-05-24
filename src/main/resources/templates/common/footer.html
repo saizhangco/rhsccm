@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+</head>
+<body>
+    <div class="container" th:fragment="footer">
+        <div class="row align-items-center">
+            <!-- Single Widget Area -->
+            <div class="col-12 col-lg-4">
+                <div class="single_widget_area">
+                    <!-- Logo -->
+                    <div class="footer-logo mr-50">
+                        <a href="index"><img th:src="@{/static/img/core-img/logo1.jpeg}" alt=""></a>
+                    </div>
+                    <!-- Copywrite Text -->
+                    <!--
+                    <p class="copywrite">
+                        Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | by Colorlib - More Templates <a href="http://www.cssmoban.com/" target="_blank" title="模板之家">模板之家</a> - Collect from <a href="http://www.cssmoban.com/" title="网页模板" target="_blank">网页模板</a>
+                    </p>
+                    -->
+                </div>
+            </div>
+            <!-- Single Widget Area -->
+            <div class="col-12 col-lg-8">
+                <div class="single_widget_area">
+                    <!-- Footer Menu -->
+                    <div class="footer_menu">
+                        <nav class="navbar navbar-expand-lg justify-content-end">
+                            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#footerNavContent" aria-controls="footerNavContent" aria-expanded="false" aria-label="Toggle navigation"><i class="fa fa-bars"></i></button>
+                            <div class="collapse navbar-collapse" id="footerNavContent">
+                                <ul class="navbar-nav ml-auto">
+                                    <li class="nav-item active">
+                                        <a class="nav-link" href="/index">商品頁</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="/onlineHistory">線上支付購買紀錄</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="/cart">預購寄存</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="/buyHistory">抵購紀錄</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="search-nav nav-link">搜尋</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="/logout">登出</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

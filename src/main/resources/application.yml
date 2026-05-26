@@ -22,11 +22,11 @@ spring:
     basename: i18n.ec
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/abc
-    username: postgres
-    password: sai19931121
+    url: jdbc:postgresql://pgm-bp1vatqz5hwmrmvbio.rwlb.rds.aliyuncs.com:5432/vghks
+    username: rhsadmin1
+    password: rhs@dm1n01
     driver-class-name: org.postgresql.Driver
-    database-name: abc
+    database-name: vghks
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     show-sql: true

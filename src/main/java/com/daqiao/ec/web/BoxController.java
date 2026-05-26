@@ -132,6 +132,9 @@ public class BoxController {
                     }
                 }
                 x += 30 * (box.getWidth() / 4);
+                if(box.getWidth() == 0) {
+                    x += 30;
+                }
             }
             boxSettings.add(boxLayer);
         }

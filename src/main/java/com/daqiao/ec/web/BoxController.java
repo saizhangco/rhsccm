@@ -41,27 +41,27 @@ public class BoxController {
                 30 * layerIndex, 30 * index);
         int width = box.getWidth();
         boxRepository.updateBox(4, box.getBoxId(), box.getTerminalId());
-        for (int i = 4; i < width; i += 4) {
-            int pointX = 30 * (index + i / 4);
-            int pointY = 30 * layerIndex;
-            java.util.List<Box> boxes = boxRepository.findByTerminalIdAndPointYAndPointX(
-                    "W01",
-                    pointY, pointX);
-            if (boxes.isEmpty()) {
-                Box newBox = new Box();
-                String uuid = UUID.randomUUID().toString().replace("-", "");
-                newBox.setBoxId(uuid.substring(0, 3));
-                newBox.setTerminalId("W01");
-                newBox.setWidth(4);
-                newBox.setPointX(pointX);
-                newBox.setPointY(pointY);
-                newBox.setMedicineId(uuid.substring(0, 5));
-                boxRepository.save(newBox);
-            } else {
-                box.setWidth(4);
-                boxRepository.updateBox(4, box.getBoxId(), box.getTerminalId());
-            }
-        }
+//        for (int i = 4; i < width; i += 4) {
+//            int pointX = 30 * (index + i / 4);
+//            int pointY = 30 * layerIndex;
+//            java.util.List<Box> boxes = boxRepository.findByTerminalIdAndPointYAndPointX(
+//                    "W01",
+//                    pointY, pointX);
+//            if (boxes.isEmpty()) {
+//                Box newBox = new Box();
+//                String uuid = UUID.randomUUID().toString().replace("-", "");
+//                newBox.setBoxId(uuid.substring(0, 3));
+//                newBox.setTerminalId("W01");
+//                newBox.setWidth(4);
+//                newBox.setPointX(pointX);
+//                newBox.setPointY(pointY);
+//                newBox.setMedicineId(uuid.substring(0, 5));
+//                boxRepository.save(newBox);
+//            } else {
+//                box.setWidth(4);
+//                boxRepository.updateBox(4, box.getBoxId(), box.getTerminalId());
+//            }
+//        }
         return Result.success(null, 0L);
     }
 
@@ -71,7 +71,7 @@ public class BoxController {
     public Result merge(@RequestParam(name = "layerIndex") int layerIndex,
                         @RequestParam(name = "index") int index,
                         @RequestParam(value = "size") int size) {
-        for (int i = index; i < size; ) {
+        for (int i = index; i < size + index; ) {
             int pointY = 30 * layerIndex;
             int pointX = 30 * i;
             List<Box> boxes = boxRepository.findByTerminalIdAndPointYAndPointX(
@@ -81,8 +81,6 @@ public class BoxController {
             int width = box.getWidth();
             if (i == index) {
                 boxRepository.updateBox(4 * size, box.getBoxId(), box.getTerminalId());
-            } else {
-                boxRepository.updateBox(0, box.getBoxId(), box.getTerminalId());
             }
             i += width / 4;
         }

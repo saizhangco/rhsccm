@@ -116,7 +116,7 @@ public class BoxController {
                     if (z == 0) {
                         String medicineName = "Unknown";
                         Medicine medicine = medicineMap.get(box.getMedicineId());
-                        if(medicine != null) {
+                        if (medicine != null) {
                             medicineName = medicine.getScienceName();
                         }
                         boxLayer.add(new BoxSetting(
@@ -130,7 +130,7 @@ public class BoxController {
                     }
                 }
                 x += 30 * (box.getWidth() / 4);
-                if(box.getWidth() == 0) {
+                if (box.getWidth() == 0) {
                     x += 30;
                 }
             }
@@ -159,27 +159,28 @@ public class BoxController {
                 map.get(box.getPointY()).put(box.getPointX(), box);
             }
         }
-        for (int y = 0; y < 180; y += 30) {
-            Map<Integer, Box> mapLayer = map.get(y);
-            for (int x = 0; x < 180; ) {
-                Box box = mapLayer.get(x);
-                for (int z = 0; z < box.getWidth(); z += 4) {
-                    if (z == 0) {
-                        if (medicineMap.containsKey(box.getMedicineId())) {
-                            box.setDescription(medicineMap.get(box.getMedicineId()).getProductName());
-                        }
-                        newBoxList.add(box);
-                    }
-                }
-                x += 30 * (box.getWidth() / 4);
+        Map<Integer, Box> mapLayer = map.get(30 * page);
+        for (int x = 0; x < 180; ) {
+            if (!mapLayer.containsKey(x)) {
+                continue;
             }
+            Box box = mapLayer.get(x);
+            for (int z = 0; z < box.getWidth(); z += 4) {
+                if (z == 0) {
+                    if (medicineMap.containsKey(box.getMedicineId())) {
+                        box.setDescription(medicineMap.get(box.getMedicineId()).getProductName());
+                    }
+                    newBoxList.add(box);
+                }
+            }
+            x += 30 * (box.getWidth() / 4);
         }
-        int fromIndex = page * size;
-        int toIndex = page * size + size;
-        if (toIndex > newBoxList.size()) {
-            toIndex = newBoxList.size();
-        }
-        return Result.success(newBoxList.subList(fromIndex, toIndex), (long) newBoxList.size());
+//        int fromIndex = page * size;
+//        int toIndex = page * size + size;
+//        if (toIndex > newBoxList.size()) {
+//            toIndex = newBoxList.size();
+//        }
+        return Result.success(newBoxList, (long) newBoxList.size());
     }
 
     @PutMapping("")

@@ -34,10 +34,14 @@ public class PermissionController {
             permissionsRepository.setRoleId(userRole.getRoleid());
             permissionsRepository.setM00(getMxx(permissionsMap, userRole.getRoleid() + ",m00"));
             permissionsRepository.setM10(getMxx(permissionsMap, userRole.getRoleid() + ",m10"));
+            permissionsRepository.setM11(getMxx(permissionsMap, userRole.getRoleid() + ",m11"));
             permissionsRepository.setM20(getMxx(permissionsMap, userRole.getRoleid() + ",m20"));
             permissionsRepository.setM30(getMxx(permissionsMap, userRole.getRoleid() + ",m30"));
             permissionsRepository.setM40(getMxx(permissionsMap, userRole.getRoleid() + ",m40"));
             permissionsRepository.setM50(getMxx(permissionsMap, userRole.getRoleid() + ",m50"));
+            permissionsRepository.setM60(getMxx(permissionsMap, userRole.getRoleid() + ",m60"));
+            permissionsRepository.setM70(getMxx(permissionsMap, userRole.getRoleid() + ",m70"));
+            permissionsRepository.setM99(getMxx(permissionsMap, userRole.getRoleid() + ",m99"));
             list.add(permissionsRepository);
         });
         return Result.success(list, (long) list.size());

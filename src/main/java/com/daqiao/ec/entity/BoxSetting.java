@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 public class BoxSetting {
     private String name;
     private int box;
+    private String medicineId;
     private String medicineName;
     private BigDecimal quantity;
     private BigDecimal maxQuantity;

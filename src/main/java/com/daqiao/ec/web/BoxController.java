@@ -88,8 +88,27 @@ public class BoxController {
     }
 
 
+    @GetMapping("/queryMedicineIdList")
+    @ResponseBody
+    public Result queryMedicineIdList() {
+        List<String> medicineIdList = new ArrayList<>();
+        medicineRepository.findAll().forEach(entity -> {
+            medicineIdList.add(entity.getMedicineId());
+        });
+        return Result.success(medicineIdList, (long) medicineIdList.size());
+    }
+
+    @GetMapping("/queryTerminalIdList")
+    @ResponseBody
+    public Result queryTerminalIdList() {
+        List<String> terminalIdList = new ArrayList<>();
+        terminalIdList.add("WO1");
+        return Result.success(terminalIdList, (long) terminalIdList.size());
+    }
+
     @GetMapping("/setting")
     @ResponseBody
+    @Transactional
     public Result setting() {
         Map<String, Medicine> medicineMap = new HashMap();
         medicineRepository.findAll().forEach(entity -> {
@@ -114,19 +133,26 @@ public class BoxController {
                 Box box = mapLayer.get(x);
                 for (int z = 0; z < box.getWidth(); z += 4) {
                     if (z == 0) {
+                        Box box1 = box;
+                        if (box.getWidth() == 8 || box.getWidth() == 12) {
+                            if (mapLayer.get(x + 30) != null) {
+                                box1 = mapLayer.get(x + 30);
+                            }
+                        }
                         String medicineName = "Unknown";
-                        Medicine medicine = medicineMap.get(box.getMedicineId());
+                        Medicine medicine = medicineMap.get(box1.getMedicineId());
                         if (medicine != null) {
                             medicineName = medicine.getScienceName();
                         }
                         boxLayer.add(new BoxSetting(
-                                String.format("%s(%s)", box.getBoxId(), box.getMedicineId()),
+                                String.format("%s(%s)", box1.getBoxId(), box1.getMedicineId()),
                                 box.getWidth() / 4,
+                                box1.getMedicineId(),
                                 medicineName,
-                                box.getQuantity(),
-                                box.getMaxQuantity()));
+                                box1.getQuantity(),
+                                box1.getMaxQuantity()));
                     } else {
-                        boxLayer.add(new BoxSetting("", 0, "", BigDecimal.ZERO, BigDecimal.ZERO));
+                        boxLayer.add(new BoxSetting("", 0, "", "", BigDecimal.ZERO, BigDecimal.ZERO));
                     }
                 }
                 x += 30 * (box.getWidth() / 4);
@@ -142,7 +168,7 @@ public class BoxController {
     @GetMapping("/medicine/contents")
     @ResponseBody
     @CrossOrigin
-    public Result contents(@Param("page") int page, @Param("size") int size) {
+    public Result contents(@RequestParam("page") int page, @RequestParam("pageSize") int size) {
         List<Box> newBoxList = new ArrayList<>();
         List<Box> boxList = boxRepository.findAllByTerminalId("W01");
         Map<String, Medicine> medicineMap = new HashMap();
@@ -167,10 +193,16 @@ public class BoxController {
             Box box = mapLayer.get(x);
             for (int z = 0; z < box.getWidth(); z += 4) {
                 if (z == 0) {
-                    if (medicineMap.containsKey(box.getMedicineId())) {
-                        box.setDescription(medicineMap.get(box.getMedicineId()).getProductName());
+                    Box box1 = box;
+                    if (box.getWidth() == 8 || box.getWidth() == 12) {
+                        if (mapLayer.get(x + 30) != null) {
+                            box1 = mapLayer.get(x + 30);
+                        }
                     }
-                    newBoxList.add(box);
+                    if (medicineMap.containsKey(box1.getMedicineId())) {
+                        box1.setDescription(medicineMap.get(box1.getMedicineId()).getProductName());
+                    }
+                    newBoxList.add(box1);
                 }
             }
             x += 30 * (box.getWidth() / 4);

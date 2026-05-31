@@ -27,7 +27,9 @@ public class StatementController {
     @GetMapping("/income_and_expenditure_balance")
     @ResponseBody
     @CrossOrigin
-    public Result incomeAndExpenditureBalance(@Param("page") int page, @Param("size") int size, @Param("sort") String sortBy) {
+    public Result incomeAndExpenditureBalance(
+            @RequestParam("page") int page,
+            @RequestParam("pageSize") int size) {
         List<IncomeAndExpenditureBalance> list = new ArrayList<>();
         Pageable pageable = PageRequest.of(page, size);
         medicineRepository.findAll(pageable).forEach(entity -> {
@@ -44,7 +46,8 @@ public class StatementController {
     @GetMapping("/drug_consumption_daily_report")
     @ResponseBody
     @CrossOrigin
-    public Result drugConsumptionDailyReport(@Param("page") int page, @Param("size") int size, @Param("sort") String sortBy) {
+    public Result drugConsumptionDailyReport(@RequestParam("page") int page,
+                                             @RequestParam("pageSize") int size) {
         List<DrugConsumption> list = new ArrayList<>();
         Pageable pageable = PageRequest.of(page, size);
         medicineRepository.findAll(pageable).forEach(entity -> {
@@ -61,7 +64,8 @@ public class StatementController {
     @GetMapping("/operation_record_report")
     @ResponseBody
     @CrossOrigin
-    public Result operationRecordReport(@Param("page") int page, @Param("size") int size, @Param("sort") String sortBy) {
+    public Result operationRecordReport(@RequestParam("page") int page,
+                                        @RequestParam("pageSize") int size) {
         List<AuditLogs> list = new ArrayList<>();
         Pageable pageable = PageRequest.of(page, size);
         auditLogsRepository.findAll(pageable).forEach(list::add);

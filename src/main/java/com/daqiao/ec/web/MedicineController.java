@@ -33,7 +33,7 @@ public class MedicineController {
     @GetMapping("/list")
     @ResponseBody
     @CrossOrigin
-    public Result list(@Param("page") int page, @Param("size") int size, @Param("sort") String sortBy) {
+    public Result list(@RequestParam("page") int page, @RequestParam("pageSize") int size) {
         Pageable pageable = PageRequest.of(page, size, Sort.by("medicineId"));
         Page<Medicine> medicines = medicineRepository.findAll(pageable);
         return Result.success(medicines.toList(), medicineRepository.count());

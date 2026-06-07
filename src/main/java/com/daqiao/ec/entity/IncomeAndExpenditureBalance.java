@@ -1,5 +1,6 @@
 package com.daqiao.ec.entity;
 
+import com.daqiao.ec.config.SystemEnv;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -16,7 +17,7 @@ public class IncomeAndExpenditureBalance extends Medicine {
 
     public static IncomeAndExpenditureBalance instance(Medicine medicine) {
         IncomeAndExpenditureBalance instance = new IncomeAndExpenditureBalance();
-        instance.setTerminalId("W01");
+        instance.setTerminalId(SystemEnv.getTerminalId());
         instance.setMedicineId(medicine.getMedicineId());
         instance.setScienceName(medicine.getScienceName());
         instance.setRfid(medicine.getRfid());

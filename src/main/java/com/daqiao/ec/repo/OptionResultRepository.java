@@ -11,9 +11,9 @@ import java.time.LocalDateTime;
 
 @Repository
 public interface OptionResultRepository extends PagingAndSortingRepository<OptionResult, String> {
-    Page<OptionResult> findAll(@NotNull Pageable pageable);
-    Page<OptionResult> findAllByOptionTimeBetween(LocalDateTime startTime, LocalDateTime endTime, @NotNull Pageable pageable);
-    Long countByOptionTimeBetween(LocalDateTime startTime, LocalDateTime endTime);
+    Page<OptionResult> findAllByTerminalId(String terminalId, @NotNull Pageable pageable);
+    Page<OptionResult> findAllByTerminalIdAndOptionTimeBetween(String terminalId, LocalDateTime startTime, LocalDateTime endTime, @NotNull Pageable pageable);
+    Long countByTerminalIdAndOptionTimeBetween(String terminalId, LocalDateTime startTime, LocalDateTime endTime);
     Page<OptionResult> findByOptionType(@NotNull Pageable pageable, Integer optiontype);
-    Long countByOptionType(Integer optiontype);
+    Long countByTerminalIdAndOptionType(String terminalId, Integer optiontype);
 }

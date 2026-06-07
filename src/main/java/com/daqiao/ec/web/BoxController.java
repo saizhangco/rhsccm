@@ -1,6 +1,8 @@
 package com.daqiao.ec.web;
 
+import com.daqiao.ec.config.SystemEnv;
 import com.daqiao.ec.entity.Box;
+import com.daqiao.ec.entity.BoxPk;
 import com.daqiao.ec.entity.BoxSetting;
 import com.daqiao.ec.entity.Medicine;
 import com.daqiao.ec.repo.BoxRepository;
@@ -26,7 +28,7 @@ public class BoxController {
     @GetMapping("/list")
     @ResponseBody
     public Result list() {
-        List<Box> boxList = boxRepository.findAllByTerminalId("W01");
+        List<Box> boxList = boxRepository.findAllById_TerminalId(SystemEnv.getTerminalId());
         return Result.success(boxList, (long) boxList.size());
     }
 
@@ -36,32 +38,25 @@ public class BoxController {
     public Result split(@RequestParam(name = "layerIndex") int layerIndex,
                         @RequestParam(name = "index") int index,
                         @RequestParam(value = "size") int size) {
-        Box box = boxRepository.getByTerminalIdAndPointYAndPointX(
-                "W01",
+        Box box = boxRepository.getById_TerminalIdAndPointYAndPointX(
+                SystemEnv.getTerminalId(),
                 30 * layerIndex, 30 * index);
         int width = box.getWidth();
-        boxRepository.updateBox(4, box.getBoxId(), box.getTerminalId());
-//        for (int i = 4; i < width; i += 4) {
-//            int pointX = 30 * (index + i / 4);
-//            int pointY = 30 * layerIndex;
-//            java.util.List<Box> boxes = boxRepository.findByTerminalIdAndPointYAndPointX(
-//                    "W01",
-//                    pointY, pointX);
-//            if (boxes.isEmpty()) {
-//                Box newBox = new Box();
-//                String uuid = UUID.randomUUID().toString().replace("-", "");
-//                newBox.setBoxId(uuid.substring(0, 3));
-//                newBox.setTerminalId("W01");
-//                newBox.setWidth(4);
-//                newBox.setPointX(pointX);
-//                newBox.setPointY(pointY);
-//                newBox.setMedicineId(uuid.substring(0, 5));
-//                boxRepository.save(newBox);
-//            } else {
-//                box.setWidth(4);
-//                boxRepository.updateBox(4, box.getBoxId(), box.getTerminalId());
-//            }
-//        }
+        System.out.printf("update t_box set width = %d where boxid= '%s' and terminalid = '%s'\n", 4, box.getId().getBoxId(), box.getId().getTerminalId());
+        boxRepository.updateBox(4, box.getId().getBoxId(), box.getId().getTerminalId());
+        for (int i = 4; i < width; i += 4) {
+            int pointX = 30 * (index + i / 4);
+            int pointY = 30 * layerIndex;
+            java.util.List<Box> boxes = boxRepository.findById_TerminalIdAndPointYAndPointX(
+                    SystemEnv.getTerminalId(),
+                    pointY, pointX);
+            if (!boxes.isEmpty()) {
+                box = boxes.get(0);
+                box.setWidth(4);
+                System.out.printf("update t_box set width = %d where boxid= '%s' and terminalid = '%s'\n", 4, box.getId().getBoxId(), box.getId().getTerminalId());
+                boxRepository.updateBox(4, box.getId().getBoxId(), box.getId().getTerminalId());
+            }
+        }
         return Result.success(null, 0L);
     }
 
@@ -74,13 +69,13 @@ public class BoxController {
         for (int i = index; i < size + index; ) {
             int pointY = 30 * layerIndex;
             int pointX = 30 * i;
-            List<Box> boxes = boxRepository.findByTerminalIdAndPointYAndPointX(
-                    "W01",
+            List<Box> boxes = boxRepository.findById_TerminalIdAndPointYAndPointX(
+                    SystemEnv.getTerminalId(),
                     pointY, pointX);
             Box box = boxes.get(0);
             int width = box.getWidth();
             if (i == index) {
-                boxRepository.updateBox(4 * size, box.getBoxId(), box.getTerminalId());
+                boxRepository.updateBox(4 * size, box.getId().getBoxId(), box.getId().getTerminalId());
             }
             i += width / 4;
         }
@@ -114,7 +109,7 @@ public class BoxController {
         medicineRepository.findAll().forEach(entity -> {
             medicineMap.put(entity.getMedicineId(), entity);
         });
-        List<Box> boxList = boxRepository.findAllByTerminalId("W01");
+        List<Box> boxList = boxRepository.findAllById_TerminalId(SystemEnv.getTerminalId());
         Map<Integer, Map<Integer, Box>> map = new HashMap<Integer, Map<Integer, Box>>();
         for (Box box : boxList) {
             if (!map.containsKey(box.getPointY())) {
@@ -145,7 +140,7 @@ public class BoxController {
                             medicineName = medicine.getScienceName();
                         }
                         boxLayer.add(new BoxSetting(
-                                String.format("%s(%s)", box1.getBoxId(), box1.getMedicineId()),
+                                String.format("%s(%s)", box1.getId().getBoxId(), box1.getMedicineId()),
                                 box.getWidth() / 4,
                                 box1.getMedicineId(),
                                 medicineName,
@@ -170,7 +165,7 @@ public class BoxController {
     @CrossOrigin
     public Result contents(@RequestParam("page") int page, @RequestParam("pageSize") int size) {
         List<Box> newBoxList = new ArrayList<>();
-        List<Box> boxList = boxRepository.findAllByTerminalId("W01");
+        List<Box> boxList = boxRepository.findAllById_TerminalId(SystemEnv.getTerminalId());
         Map<String, Medicine> medicineMap = new HashMap();
         medicineRepository.findAll().forEach(entity -> {
             medicineMap.put(entity.getMedicineId(), entity);
@@ -206,6 +201,9 @@ public class BoxController {
                 }
             }
             x += 30 * (box.getWidth() / 4);
+            if (box.getWidth() == 0) {
+                x += 30;
+            }
         }
 //        int fromIndex = page * size;
 //        int toIndex = page * size + size;
@@ -220,7 +218,7 @@ public class BoxController {
     @CrossOrigin
     @Transactional
     public Result update(@RequestBody Box box) {
-        boxRepository.updateBox1(box.getMedicineId(), box.getMaxQuantity(), box.getQuantity(), box.getBoxId(), "W01");
+        boxRepository.updateBox1(box.getMedicineId(), box.getMaxQuantity(), box.getQuantity(), box.getId().getBoxId(), SystemEnv.getTerminalId());
         return Result.success(new ArrayList<>(), 0L);
     }
 }

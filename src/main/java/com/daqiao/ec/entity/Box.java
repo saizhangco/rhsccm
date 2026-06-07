@@ -1,8 +1,6 @@
 package com.daqiao.ec.entity;
 
 import lombok.Data;
-import org.hibernate.annotations.DynamicInsert;
-import org.hibernate.annotations.DynamicUpdate;
 
 import javax.persistence.*;
 import java.math.BigDecimal;
@@ -14,22 +12,21 @@ import java.math.BigDecimal;
 @Data
 @Entity
 @Table(name = "t_box", schema = "public") // 指定 PostgreSQL 的 public schema
-@DynamicInsert // 插入时仅插入非空字段
-@DynamicUpdate // 更新时仅更新修改过的字段
 public class Box {
 
-    /**
-     * 盒子ID - 主键
-     */
-    @Id
-    @Column(name = "boxid", length = 18, nullable = false)
-    private String boxId;
-
-    /**
-     * 终端ID
-     */
-    @Column(name = "terminalid", length = 18, nullable = false)
-    private String terminalId;
+    @EmbeddedId
+    private BoxPk id;
+    //    /**
+//     * 盒子ID - 主键
+//     */
+//    @Transient
+//    private String boxId;
+//
+//    /**
+//     * 终端ID
+//     */
+//    @Column(name = "terminalid", length = 18, nullable = false)
+//    private String terminalId;
 
     /**
      * 端点ID

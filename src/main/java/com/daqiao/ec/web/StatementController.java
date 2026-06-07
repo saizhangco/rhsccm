@@ -1,9 +1,12 @@
 package com.daqiao.ec.web;
 
+import com.daqiao.ec.config.SystemEnv;
 import com.daqiao.ec.entity.AuditLogs;
+import com.daqiao.ec.entity.Box;
 import com.daqiao.ec.entity.DrugConsumption;
 import com.daqiao.ec.entity.IncomeAndExpenditureBalance;
 import com.daqiao.ec.repo.AuditLogsRepository;
+import com.daqiao.ec.repo.BoxRepository;
 import com.daqiao.ec.repo.MedicineRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
@@ -13,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/statement")
@@ -23,6 +27,9 @@ public class StatementController {
 
     @Autowired
     private AuditLogsRepository auditLogsRepository;
+
+    @Autowired
+    private BoxRepository boxRepository;
 
     @GetMapping("/income_and_expenditure_balance")
     @ResponseBody
@@ -47,7 +54,10 @@ public class StatementController {
     @ResponseBody
     @CrossOrigin
     public Result drugConsumptionDailyReport(@RequestParam("page") int page,
-                                             @RequestParam("pageSize") int size) {
+                                             @RequestParam("pageSize") int size,
+                                             @RequestParam(value = "terminalId", defaultValue = "") String terminalId,
+                                             @RequestParam(value = "startDate", defaultValue = "") String fromDate,
+                                             @RequestParam(value = "endDate", defaultValue = "") String toDate) {
         List<DrugConsumption> list = new ArrayList<>();
         Pageable pageable = PageRequest.of(page, size);
         medicineRepository.findAll(pageable).forEach(entity -> {
@@ -65,10 +75,14 @@ public class StatementController {
     @ResponseBody
     @CrossOrigin
     public Result operationRecordReport(@RequestParam("page") int page,
-                                        @RequestParam("pageSize") int size) {
+                                        @RequestParam("pageSize") int size,
+                                        @RequestParam(value = "type", defaultValue = "3") String type,
+                                        @RequestParam(value = "terminalId", defaultValue = "") String terminalId,
+                                        @RequestParam(value = "startDate", defaultValue = "") String fromDate,
+                                        @RequestParam(value = "endDate", defaultValue = "") String toDate) {
         List<AuditLogs> list = new ArrayList<>();
         Pageable pageable = PageRequest.of(page, size);
-        auditLogsRepository.findAll(pageable).forEach(list::add);
+        auditLogsRepository.findAllByTerminalId(terminalId, pageable).forEach(list::add);
         return Result.success(list, auditLogsRepository.count());
     }
 }

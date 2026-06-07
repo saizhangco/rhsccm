@@ -11,6 +11,9 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <java.version>1.8</java.version>
+        <maven.build.timestamp.format>yyyyMMddHHmmss</maven.build.timestamp.format>
+        <!-- 自定义随机后缀，也可换成 ${buildnumber} -->
+        <random.suffix>${maven.build.timestamp}</random.suffix>
     </properties>
 
     <parent>
@@ -103,7 +106,7 @@
     </dependencies>
 
     <build>
-        <finalName>dqec</finalName>
+        <finalName>dqec-${random.suffix}</finalName>
         <plugins>
             <plugin>
                 <artifactId>maven-compiler-plugin</artifactId>

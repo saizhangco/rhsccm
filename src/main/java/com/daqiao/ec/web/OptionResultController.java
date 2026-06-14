@@ -20,6 +20,7 @@ public class OptionResultController {
     @Autowired
     private OptionResultRepository optionResultRepository;
 
+    // 取药日报表
     @GetMapping("/list")
     @ResponseBody
     @CrossOrigin
@@ -27,7 +28,8 @@ public class OptionResultController {
                        @RequestParam(name = "pageSize", defaultValue = "10") int size,
                        @RequestParam(value = "terminalId", defaultValue = "") String terminalId,
                        @RequestParam(value = "startDate", defaultValue = "") String fromDate,
-                       @RequestParam(value = "endDate", defaultValue = "") String toDate) {
+                       @RequestParam(value = "endDate", defaultValue = "") String toDate,
+                       @RequestParam(value = "optionType", defaultValue = "1") Integer optionType) {
         System.out.println(terminalId);
         Pageable pageable = PageRequest.of(page, size, Sort.by("optionId"));
         if (StringUtils.hasText(fromDate) && StringUtils.hasText(toDate)) {
@@ -35,11 +37,35 @@ public class OptionResultController {
             System.out.println(toDate);
             Timestamp from = TimeUtil.getTimestampFromString(fromDate);
             Timestamp to = TimeUtil.getTimestampFromString(toDate);
-            Page<OptionResult> medicines = optionResultRepository.findAllByTerminalIdAndOptionTimeBetween(terminalId, from.toLocalDateTime(), to.toLocalDateTime(), pageable);
-            return Result.success(medicines.toList(), optionResultRepository.countByTerminalIdAndOptionTimeBetween(terminalId, from.toLocalDateTime(), to.toLocalDateTime()));
+            Page<OptionResult> medicines = optionResultRepository.findAllByTerminalIdAndOptionTypeAndOptionTimeBetween(terminalId, optionType, from.toLocalDateTime(), to.toLocalDateTime(), pageable);
+            return Result.success(medicines.toList(), optionResultRepository.countByTerminalIdAndOptionTypeAndOptionTimeBetween(terminalId, optionType, from.toLocalDateTime(), to.toLocalDateTime()));
         } else {
-            Page<OptionResult> medicines = optionResultRepository.findAllByTerminalId(terminalId, pageable);
-            return Result.success(medicines.toList(), optionResultRepository.countByTerminalIdAndOptionType(terminalId, 1));
+            Page<OptionResult> medicines = optionResultRepository.findAllByTerminalIdAndOptionType(terminalId, optionType, pageable);
+            return Result.success(medicines.toList(), optionResultRepository.countByTerminalIdAndOptionType(terminalId, optionType));
+        }
+    }
+
+    @GetMapping("/list_destroy")
+    @ResponseBody
+    @CrossOrigin
+    public Result listDestroy(@RequestParam(name = "page", defaultValue = "0") int page,
+                       @RequestParam(name = "pageSize", defaultValue = "10") int size,
+                       @RequestParam(value = "terminalId", defaultValue = "") String terminalId,
+                       @RequestParam(value = "startDate", defaultValue = "") String fromDate,
+                       @RequestParam(value = "endDate", defaultValue = "") String toDate,
+                       @RequestParam(value = "optionType", defaultValue = "1") Integer optionType) {
+        System.out.println(terminalId);
+        Pageable pageable = PageRequest.of(page, size, Sort.by("optionId"));
+        if (StringUtils.hasText(fromDate) && StringUtils.hasText(toDate)) {
+            System.out.println(fromDate);
+            System.out.println(toDate);
+            Timestamp from = TimeUtil.getTimestampFromString(fromDate);
+            Timestamp to = TimeUtil.getTimestampFromString(toDate);
+            Page<OptionResult> medicines = optionResultRepository.findAllByTerminalIdAndOptionTypeAndOptionTimeBetween(terminalId, optionType, from.toLocalDateTime(), to.toLocalDateTime(), pageable);
+            return Result.success(medicines.toList(), optionResultRepository.countByTerminalIdAndOptionTypeAndOptionTimeBetween(terminalId, optionType, from.toLocalDateTime(), to.toLocalDateTime()));
+        } else {
+            Page<OptionResult> medicines = optionResultRepository.findAllByTerminalIdAndOptionType(terminalId, optionType, pageable);
+            return Result.success(medicines.toList(), optionResultRepository.countByTerminalIdAndOptionType(terminalId, optionType));
         }
     }
 
@@ -51,18 +77,19 @@ public class OptionResultController {
                                      @RequestParam(value = "type", defaultValue = "3") String type,
                                      @RequestParam(value = "terminalId", defaultValue = "") String terminalId,
                                      @RequestParam(value = "startDate", defaultValue = "") String fromDate,
-                                     @RequestParam(value = "endDate", defaultValue = "") String toDate) {
+                                     @RequestParam(value = "endDate", defaultValue = "") String toDate,
+                                     @RequestParam(value = "optionType", defaultValue = "1") Integer optionType) {
         Pageable pageable = PageRequest.of(page, size, Sort.by("optionId"));
         if (StringUtils.hasText(fromDate) && StringUtils.hasText(toDate)) {
             System.out.println(fromDate);
             System.out.println(toDate);
             Timestamp from = TimeUtil.getTimestampFromString(fromDate);
             Timestamp to = TimeUtil.getTimestampFromString(toDate);
-            Page<OptionResult> medicines = optionResultRepository.findAllByTerminalIdAndOptionTimeBetween(terminalId, from.toLocalDateTime(), to.toLocalDateTime(), pageable);
-            return Result.success(medicines.toList(), optionResultRepository.countByTerminalIdAndOptionTimeBetween(terminalId, from.toLocalDateTime(), to.toLocalDateTime()));
+            Page<OptionResult> medicines = optionResultRepository.findAllByTerminalIdAndOptionTypeAndOptionTimeBetween(terminalId, optionType, from.toLocalDateTime(), to.toLocalDateTime(), pageable);
+            return Result.success(medicines.toList(), optionResultRepository.countByTerminalIdAndOptionTypeAndOptionTimeBetween(terminalId, optionType, from.toLocalDateTime(), to.toLocalDateTime()));
         } else {
-            Page<OptionResult> medicines = optionResultRepository.findAllByTerminalId(terminalId, pageable);
-            return Result.success(medicines.toList(), optionResultRepository.countByTerminalIdAndOptionType(terminalId, 1));
+            Page<OptionResult> medicines = optionResultRepository.findAllByTerminalIdAndOptionType(terminalId, optionType, pageable);
+            return Result.success(medicines.toList(), optionResultRepository.countByTerminalIdAndOptionType(terminalId, optionType));
         }
     }
 }

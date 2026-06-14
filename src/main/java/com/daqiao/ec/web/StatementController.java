@@ -8,12 +8,16 @@ import com.daqiao.ec.entity.IncomeAndExpenditureBalance;
 import com.daqiao.ec.repo.AuditLogsRepository;
 import com.daqiao.ec.repo.BoxRepository;
 import com.daqiao.ec.repo.MedicineRepository;
+import com.daqiao.ec.util.TimeUtil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.repository.query.Param;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -82,7 +86,15 @@ public class StatementController {
                                         @RequestParam(value = "endDate", defaultValue = "") String toDate) {
         List<AuditLogs> list = new ArrayList<>();
         Pageable pageable = PageRequest.of(page, size);
-        auditLogsRepository.findAllByTerminalId(terminalId, pageable).forEach(list::add);
-        return Result.success(list, auditLogsRepository.count());
+        if (StringUtils.hasText(fromDate) && StringUtils.hasText(toDate)) {
+            Timestamp from = TimeUtil.getTimestampFromString(fromDate);
+            Timestamp to = TimeUtil.getTimestampFromString(toDate);
+            Page<AuditLogs> page1 = auditLogsRepository.findAllByTerminalIdAndActionTimeBetween(terminalId, from.toLocalDateTime(), to.toLocalDateTime(), pageable);
+            list.addAll(page1.getContent());
+            return Result.success(list, auditLogsRepository.countByTerminalIdAndActionTimeBetween(terminalId, from.toLocalDateTime(), to.toLocalDateTime()));
+        }
+        Page<AuditLogs> page1 = auditLogsRepository.findAllByTerminalId(terminalId, pageable);
+        list.addAll(page1.getContent());
+        return Result.success(list, auditLogsRepository.countByTerminalId(terminalId));
     }
 }
